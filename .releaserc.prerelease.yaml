@@ -8,11 +8,8 @@ branches:
   - "+([0-9])?(.{+([0-9]),x}).x"
   - main
   - name: dev/*
-    channel: dev
-    prerelease: true
+    prerelease: '${name.replace(/^dev\//g, "dev-")}'
   - name: feature/*
-    channel: feature
-    prerelease: true
+    prerelease: '${name.replace(/^feature\//g, "feature-")}'
   - name: hotfix/*
-    channel: hotfix
-    prerelease: true
+    prerelease: '${name.replace(/^hotfix\//g, "hotfix-")}'
